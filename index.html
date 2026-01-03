@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<!-- Title -->
+		<title>Title Here</title>
+
+		<!-- favicon -->
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon/android-chrome-512x512.png" />
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon/android-chrome-192x192.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png" />
+		<link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
+		<link rel="manifest" href="assets/img/favicon/site.webmanifest" />
+
+		<!-- vendor css -->
+		<link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+
+		<!-- main css -->
+		<link rel="stylesheet" href="assets/css/output.css" />
+	</head>
+
+	<body>
+		<!-- header section start -->
+		<header class="pt-2.5 pb-1.5">
+			<div class="container">
+				<div class="flex items-center justify-between">
+					<div class="logo">
+						<a href="#" class="max-w-21 md:max-w-max block"><img src="assets/img/logo.svg" alt="logo" /></a>
+					</div>
+					<div class="hidden lg:flex lg:gap-x-8 xl:gap-x-15 justify-end items-center">
+						<nav class="">
+							<ul class="flex gap-x-6 xl:gap-x-9 [&_li>a]:font-medium [&_li>a]:text-secondary [&_li>a]:capitalize [&_li>a]:hover:text-primary [&_li>a]:transition-colors">
+								<li><a href="#">À propos</a></li>
+								<li><a href="#">Facultés</a></li>
+								<li><a href="#">Programmes</a></li>
+								<li><a href="#">Admissions</a></li>
+								<li><a href="#">Actualités</a></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</nav>
+						<div class="flex items-center gap-x-2.5">
+							<div id="searchWrapper" class="relative flex items-center">
+								<!-- Search button -->
+								<button id="searchToggle" type="button" class="border border-solid border-[#C3C3D3CC] w-[45px] h-[45px] flex items-center justify-center rounded-[5px] bg-white z-10">
+									<img src="assets/img/icon/search-icon.svg" alt="search" />
+								</button>
+
+								<!-- Small input -->
+								<input id="searchInput" type="text" placeholder="Search..." class="absolute right-[50px] w-0 opacity-0 pointer-events-none h-[45px] px-3 text-sm outline-none bg-white border border-[#C3C3D3CC] rounded-[5px] transition-all duration-300" />
+							</div>
+
+							<!-- Language Dropdown -->
+							<div class="relative inline-block">
+								<!-- Button -->
+								<button id="langBtn" class="border border-solid border-[#C3C3D3CC] gap-2 px-3 h-[45px] flex items-center justify-center rounded-[5px]">
+									<img id="langImg" src="assets/img/icon/flag.png" alt="flag" class="w-5 h-5 rounded-full" />
+									<span id="langText" class="text-sm font-medium">FR</span>
+
+									<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+									</svg>
+								</button>
+
+								<!-- Dropdown -->
+								<div id="langMenu" class="absolute right-0 mt-2 w-fit bg-white border border-gray-200 rounded-lg shadow-lg hidden z-50">
+									<button onclick="changeLang('EN','assets/img/icon/flag.png')" class="flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-100 text-sm"><img src="assets/img/icon/flag.png" alt="flag" class="w-4 h-4 rounded-full" /> EN</button>
+
+									<button onclick="changeLang('FR','assets/img/icon/flag.png')" class="flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-100 text-sm"><img src="assets/img/icon/flag.png" alt="flag" class="w-4 h-4 rounded-full" /> FR</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- Open Offcanvas Button -->
+					<button id="openCanvas" class="px-4 py-2 lg:hidden"><img src="assets/img/icon/bar.svg" alt="nav" /></button>
+				</div>
+			</div>
+		</header>
+		<!-- header section end -->
+
+		<!-- Overlay -->
+		<div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+		<!-- Offcanvas (LEFT) -->
+		<div id="offcanvas" class="fixed top-0 left-0 h-full w-72 bg-white z-50 -translate-x-full transition-transform duration-300 ease-in-out">
+			<!-- Header -->
+			<div class="flex items-center justify-between p-3 border-b border-solid border-[#C3C3D3CC]">
+				<span>Menu</span>
+				<button id="closeCanvas" class="text-3xl">&times;</button>
+			</div>
+
+			<!-- Body -->
+			<div class="p-4">
+				<nav class="">
+					<ul class="flex flex-col gap-y-4 [&_li>a]:text-base [&_li>a]:font-medium [&_li>a]:text-secondary [&_li>a]:capitalize [&_li>a]:hover:text-primary [&_li>a]:transition-colors">
+						<li><a href="#">À propos</a></li>
+						<li><a href="#">Facultés</a></li>
+						<li><a href="#">Programmes</a></li>
+						<li><a href="#">Admissions</a></li>
+						<li><a href="#">Actualités</a></li>
+						<li><a href="#">Contact</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+
+		<main>
+			<!--hero- section start -->
+			<section class="lg:py-35 md:py-20 pt-96 pb-0 relative">
+				<img src="assets/img/bg/hero-bg.png" alt="hero-bg" class="absolute w-full h-full left-0 top-0 object-cover -z-10 pointer-events-none hidden md:block" />
+				<img src="assets/img/bg/mobile-hero-bg.png" alt="hero-bg" class="absolute w-full h-full left-0 top-0 object-cover -z-10 pointer-events-none block md:hidden" />
+				<div class="container px-0! md:px-4!">
+					<div class="bg-[#E4E4E4CC] border border-solid border-[#FFFFFF4D] md:rounded-global rounded-t-global max-w-full mx-auto lg:mx-0 md:w-2/3 lg:max-w-156 pt-9 lg:pt-20 pb-10 lg:pb-23 px-4 md:px-8.5">
+						<h6 class="text-xs md:text-base font-semibold mb-0 leading-tight uppercase">Bienvenue à l’Université d’État d’Haïti</h6>
+						<h1 class="text-[40px] lg:text-[64px] py-2 block mb-0">Savoir pour Servir</h1>
+						<p class="mb-7">La plus grande institution publique d’enseignement supérieur et de recherche en Haïti. Une université engagée dans l’excellence académique, la recherche et le développement du pays.</p>
+						<div class="flex gap-2 flex-wrap lg:flex-nowrap">
+							<a href="#" class="theme-btn border-[#000000CC]! hover:border-transparent!"
+								><span><img src="assets/img/icon/top-right-Arrow.svg" alt="img" /></span> Découvrir nos programmes</a
+							>
+							<a href="#" class="theme-btn border-0!"
+								><span><img src="assets/img/icon/top-right-Arrow.svg" alt="img" /></span> Admissions ouvertes</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--hero- section end -->
+
+			<!--Rechercher section start -->
+			<section class="bg-theme-gradient text-white pt-11.5 pb-11 lg:pb-15">
+				<div class="container">
+					<div class="flex items-center flex-wrap lg:flex-nowrap">
+						<div class="w-full">
+							<h2 class="mb-6 text-[26px] lg:text-4xl">Rechercher une formation</h2>
+							<div class="flex flex-col md:flex-row flex-wrap gap-2.5 md:gap-5 mb-8 [&_label]:flex [&_label]:items-center [&_label]:gap-2.5 [&_label]:font-medium [&_label]:capitalize [&_label]:cursor-pointer">
+								<label for="Licence-1">
+									<input type="radio" class="peer hidden" id="Licence-1" name="Licence" />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Licence
+								</label>
+								<label for="Licence-2">
+									<input type="radio" class="peer hidden" id="Licence-2" name="Licence" checked />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Master et formations postgraduées
+								</label>
+								<label for="Licence-3">
+									<input type="radio" class="peer hidden" id="Licence-3" name="Licence" />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Doctorat et recherch
+								</label>
+								<label for="Licence-4">
+									<input type="radio" class="peer hidden" id="Licence-4" name="Licence" />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Formations spécialisées
+								</label>
+								<label for="Licence-5">
+									<input type="radio" class="peer hidden" id="Licence-5" name="Licence" />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Enseignement en ligne
+								</label>
+								<label for="Licence-6">
+									<input type="radio" class="peer hidden" id="Licence-6" name="Licence" />
+									<span class="w-4 h-4 outline-1 outline-[#FFFFFF33] block peer-checked:bg-[#5E97D1] rounded-full peer-checked:border-4 peer-checked:border-white"></span>
+									Rechercher une formation
+								</label>
+							</div>
+							<div class="h-13 lg:h-15.5 bg-[#FFFFFF0D] border border-solid border-[#FFFFFF33] rounded-global mt-5 pl-4 pr-2 flex items-center gap-2.5">
+								<input type="text" placeholder="Recherche" class="w-full h-full border-0 bg-none placeholder:text-white placeholder:italic focus:outline-0" />
+								<button type="button" class="w-[35px] lg:w-11.5 h-[35px] lg:h-11.5 shrink-0 flex items-center justify-center rounded-[5px] bg-white"><img src="assets/img/icon/search-icon.svg" alt="search" /></button>
+							</div>
+						</div>
+						<div class="w-full h-[1px] lg:w-[1px] lg:h-75 bg-[#FFFFFF33] shrink-0 mt-5 mb-8 lg:my-0 ml-0 lg:ml-12.5 lg:mr-15"></div>
+						<div class="w-full lg:w-104 shrink-0">
+							<h5 class="mb-4 lg:mb-6">En savoir plus sur les études à l’UEH</h5>
+							<div class="[&_a]:w-full [&_a]:mb-2.5 [&_a]:rounded-global [&_a]:flex [&_a]:justify-between [&_a]:items-center [&_a]:border [&_a]:border-solid [&_a]:border-[#FFFFFF33] [&_a]:px-4 [&_a]:py-2.5 lg:[&_a]:py-3.5 [&_a]:bg-[#9D0E29] [&_a]:text-white [&_a]:font-medium [&_a]:capitalize [&_a]:transition-colors [&_a]:hover:bg-white [&_a]:hover:text-primary [&_a:hover>img]:brightness-0 [&_.active]:bg-white [&_.active]:text-primary [&_a.active>img]:brightness-0">
+								<a href="#" class="">Journées portes ouvertes de l’université <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+								<a href="#" class="active">Manifester votre intérêt <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+								<a href="#" class="">Étudiants internationaux <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--Rechercher section end -->
+
+			<!--propos section start -->
+			<section class="pt-11 pb-18 relative overflow-hidden">
+				<div class="container">
+					<div class="grid grid-cols-2 md:grid-cols-4 gap-y-4.5 md:gap-4 lg:gap-8 [&_h2>img]:h-[43px]">
+						<div class="">
+							<h2 class="flex gap-3.5 items-center mb-0"><img src="assets/img/icon/calender.svg" alt="icon" class="w-6 lg:w-auto" /> 1944</h2>
+							<hr class="border-[#D5D5D5] my-3" />
+							<p class="mb-0 text-secondary">Année création</p>
+						</div>
+						<div class="">
+							<h2 class="flex gap-3.5 items-center mb-0"><img src="assets/img/icon/cap.svg" alt="icon" class="w-8 lg:w-auto" /> 61</h2>
+							<hr class="border-[#D5D5D5] my-3" />
+							<p class="mb-0 text-secondary">Programmes d’études</p>
+						</div>
+						<div class="">
+							<h2 class="flex gap-3.5 items-center mb-0"><img src="assets/img/icon/man-cap.svg" alt="icon" class="w-7 lg:w-auto" /> 30,000</h2>
+							<hr class="border-[#D5D5D5] my-3" />
+							<p class="mb-0 text-secondary">Nombre d’étudiants</p>
+						</div>
+						<div class="">
+							<h2 class="flex gap-3.5 items-center mb-0"><img src="assets/img/icon/woman.svg" alt="icon" class="w-6 lg:w-auto" /> 1,500</h2>
+							<hr class="border-[#D5D5D5] my-3" />
+							<p class="mb-0 text-secondary">Nombre d’enseignants</p>
+						</div>
+					</div>
+					<div class="text-center">
+						<picture class="flex justify-center md:max-w-150 lg:w-max mx-auto relative">
+							<span class="block w-300 h-[1px] absolute -left-300 bottom-0 bg-[#4D4E4E]"></span>
+							<img src="assets/img/citadelle_line.svg" alt="img" />
+							<span class="block w-300 h-[1px] absolute -translate-x-1 md:-translate-x-2 -right-300 bottom-0 bg-[#4D4E4E]"></span>
+						</picture>
+					</div>
+					<div class="text-center">
+						<h1 class="mb-3 mt-4 lg:mt-0 text-[32px] lg:text-[42px]">À propos de l’UEH</h1>
+						<p class="mb-5 text-secondary max-w-[786px] mx-auto">L’Université d’État d’Haïti (UEH) est une institution publique de référence, dédiée à la formation académique, à la recherche scientifique et au service de la société. À travers ses facultés et écoles spécialisées, l’UEH forme des professionnels compétents et engagés.</p>
+						<a href="#" class="theme-btn mx-auto w-max"
+							><span><img src="assets/img/icon/top-right-Arrow.svg" alt="img" /></span> Découvrir nos programmes</a
+						>
+					</div>
+				</div>
+			</section>
+			<!--propos section end -->
+
+			<!--Programmes section start -->
+			<section class="relative py-12 pb-17 lg:py-28">
+				<img src="assets/img/propos-shape.svg" alt="shape" class="absolute w-30 lg:w-auto left-0 -top-4 lg:-top-7 pointer-events-none" />
+				<div class="bg-[#F5F5F5] w-full lg:w-9/12 h-full absolute top-0 left-0 -z-10 pointer-events-none"></div>
+				<div class="container">
+					<div class="flex items-center flex-wrap lg:flex-nowrap gap-y-7 lg:gap-0">
+						<div class="w-full md:w-1/2 lg:w-2/5">
+							<h1 class="title mb-6">Facultés & Programmes</h1>
+							<p class="text-secondary mb-4">L’UEH propose une large gamme de formations dans les domaines des sciences, de la médecine, du droit, de l’agronomie, des sciences humaines et sociales.</p>
+							<p class="text-secondary mb-6">Nos programmes sont conçus pour répondre aux besoins académiques et professionnels d’aujourd’hui.</p>
+							<a href="#" class="theme-btn"
+								><span><img src="assets/img/icon/top-right-Arrow.svg" alt="img" /></span> Voir toutes les facultés et programmes</a
+							>
+						</div>
+						<div class="w-full md:w-1/2 lg:w-3/5 pl-0 lg:pl-10 space-y-2 text-white [&_h4]:content-center [&_h4]:mb-0">
+							<a href="#" class="bg-[url('../img/bg/Programmes-1.png')] bg-no-repeat bg-center bg-cover w-full flex items-center h-23 lg:h-28 rounded-global overflow-hidden">
+								<h4 class="bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] h-full w-2/3 lg:w-1/2 pl-7 leading-7 text-lg lg:text-[22px] font-semibold">Faculté d’Agronomie et de Médecine Vétérinaire</h4>
+							</a>
+							<a href="#" class="bg-[url('../img/bg/Programmes-2.png')] bg-no-repeat bg-center bg-cover w-full flex items-center h-23 lg:h-28 rounded-global overflow-hidden">
+								<h4 class="bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] h-full w-2/3 lg:w-1/2 pl-7 leading-7 text-lg lg:text-[22px] font-semibold">Faculté des Sciences</h4>
+							</a>
+							<a href="#" class="bg-[url('../img/bg/Programmes-3.png')] bg-no-repeat bg-center bg-cover w-full flex items-center h-23 lg:h-28 rounded-global overflow-hidden">
+								<h4 class="bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] h-full w-2/3 lg:w-1/2 pl-7 leading-7 text-lg lg:text-[22px] font-semibold">Faculté d’Ethnologie</h4>
+							</a>
+							<a href="#" class="bg-[url('../img/bg/Programmes-4.png')] bg-no-repeat bg-center bg-cover w-full flex items-center h-23 lg:h-28 rounded-global overflow-hidden">
+								<h4 class="bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] h-full w-2/3 lg:w-1/2 pl-7 leading-7 text-lg lg:text-[22px] font-semibold">
+									Faculté des Sciences <br />
+									Humaines 
+								</h4>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--Programmes section end -->
+
+			<!--votre section start -->
+			<section class="pb-0 pt-60 md:pt-30 lg:py-20 relative">
+				<img src="assets/img/bg/votre-bg.png" alt="votre-bg" class="absolute w-full h-full left-0 top-0 object-cover -z-10 pointer-events-none" />
+				<div class="container px-0! md:px-4!">
+					<div class="bg-[#E4E4E4CC] border border-solid border-[#FFFFFF4D] rounded-t-global lg:rounded-global max-w-full mx-auto lg:mx-0 md:w-2/3 lg:max-w-156 pt-11 lg:pt-14 pb-11 lg:pb-17.5 lg:px-10 px-4 md:px-8.5">
+						<h1 class="title py-2 block mb-0">Commencez votre parcours universitaire à l’UEH.</h1>
+						<p class="mb-4">Les admissions sont organisées chaque année à travers un processus clair et structuré, accessible via notre plateforme officielle.</p>
+
+						<div
+							class="[&_a]:w-full [&_a]:mb-2.5 [&_a]:rounded-global [&_a]:flex [&_a]:justify-between [&_a]:items-center [&_a]:border [&_a]:border-solid [&_a]:border-[#FFFFFF33] [&_a]:px-4 [&_a]:py-2.5 lg:[&_a]:py-3.5 [&_a]:bg-white [&_a]:text-primary [&_a]:font-medium [&_a]:capitalize [&_a]:transition-colors [&_a]:hover:bg-[linear-gradient(168.65deg,#A6011F_0.96%,#850018_106.45%)] [&_a>img]:brightness-0 [&_a]:hover:text-white [&_a:hover>img]:brightness-100 [&_.active]:bg-[linear-gradient(168.65deg,#A6011F_0.96%,#850018_106.45%)] [&_.active]:text-white [&_a.active>img]:brightness-100">
+							<a href="#" class="active">Conditions d’admission <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+							<a href="#" class="">Procédure <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+							<a href="#" class="">Candidater <img src="assets/img/icon/top-right-Arrow-2.svg" alt="savoir" /></a>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--votre section end -->
+
+			<!--campus section start -->
+			<section class="pt-11 lg:pt-29 pb-18 lg:pb-26">
+				<div class="container">
+					<div class="grid md:grid-cols-2 mb-7 lg:mb-12 md:gap-8 gap-3.5">
+						<h1 class="title">Actualités du campus</h1>
+						<p class="mb-0 text-secondary">L’Université d’État d’Haïti (UEH) annonce un nouveau partenariat avec l’EUDE Business School en Espagne.</p>
+					</div>
+					<div class="hidden md:grid md:grid-cols-2 gap-8 mb-8 lg:flex flex-wrap lg:flex-nowrap">
+						<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+							<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+								><a href="#"><img src="assets/img/thumb/campus-1.png" alt="campus" class="w-full h-full object-cover" /></a
+							></picture>
+							<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+								<a href="#">
+									<h6 class="mb-4 font-semibold leading-7">Signature d’un Accord-Cadre de Coopération entre l’Université d’État d’Haïti et l’Université Ibn Tofaïl de Kénitra, Maroc</h6>
+								</a>
+								<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+							</div>
+						</div>
+						<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+							<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+								><a href="#"><img src="assets/img/thumb/campus-1.png" alt="campus" class="w-full h-full object-cover" /></a
+							></picture>
+							<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+								<a href="#">
+									<h6 class="mb-4 font-semibold leading-7">L’Université d’Etat d’Haïti (UEH) et l’Université Nationale Autonome du Mexique (UNAM) ont lancé la Chaire Makaya-Cuitláhuac</h6>
+								</a>
+								<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+							</div>
+						</div>
+						<a href="#" class="h-100 lg:h-auto lg:w-3/7 px-5 pb-6 relative text-white overflow-hidden rounded-global shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] flex flex-col justify-end after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] after:-z-10 after:h-2/3 transition-colors after:top-auto">
+							<img src="assets/img/thumb/campus-3.png" alt="img" class="w-full h-full absolute left-0 top-0 -z-10 pointer-events-none object-cover" />
+							<h6 class="font-semibold mb-4 leading-7">UEH : un nouveau partenariat avec l’École Européenne de Direction et d’Entreprise (EUDE Business School (Espagne)</h6>
+							<p class="mb-0 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+						</a>
+						<a href="#" class="lg:hidden h-100 lg:h-auto lg:w-3/7 px-5 pb-6 relative text-white overflow-hidden rounded-global shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] flex flex-col justify-end after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] after:-z-10 after:h-2/3 transition-colors after:top-auto">
+							<img src="assets/img/thumb/campus-4.png" alt="img" class="w-full h-full absolute left-0 top-0 -z-10 pointer-events-none object-cover object-center" />
+							<h6 class="font-semibold leading-7 mb-4">À la Sorbonne, le Président du CNHRR, professeur Dieuseul Prédélus relance le débat pour la restitution et la réparation</h6>
+							<p class="mb-0 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+						</a>
+					</div>
+					<div class="hidden md:grid grid-cols-2 gap-8 lg:flex flex-wrap lg:flex-nowrap">
+						<a href="#" class="hidden lg:flex h-100 lg:h-auto lg:w-3/7 px-5 pb-6 relative text-white overflow-hidden rounded-global shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] flex-col justify-end after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] after:-z-10 after:h-2/3 transition-colors after:top-auto">
+							<img src="assets/img/thumb/campus-4.png" alt="img" class="w-full h-full absolute left-0 top-0 -z-10 pointer-events-none object-cover object-center" />
+							<h6 class="font-semibold leading-7 mb-4">À la Sorbonne, le Président du CNHRR, professeur Dieuseul Prédélus relance le débat pour la restitution et la réparation</h6>
+							<p class="mb-0 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+						</a>
+						<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+							<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+								><a href="#"><img src="assets/img/thumb/campus-5.png" alt="campus" class="w-full h-full object-cover" /></a
+							></picture>
+							<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+								<a href="#">
+									<h6 class="mb-4 font-semibold leading-7 min-h-28 block">L’UEH et l’ONA s’unissent pour bâtir un système de protection et sécurité sociales plus fort en Haïti</h6>
+								</a>
+								<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+							</div>
+						</div>
+						<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+							<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+								><a href="#"><img src="assets/img/thumb/campus-6.png" alt="campus" class="w-full h-full object-cover" /></a
+							></picture>
+							<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+								<a href="#">
+									<h6 class="mb-4 font-semibold leading-7 min-h-28 block">Feuille de route du Comité National Haïtien de Restitution et Réparation pour l’année 2026</h6>
+								</a>
+								<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+							</div>
+						</div>
+					</div>
+					<!-- Swiper -->
+					<div class="swiper campusSwiper block md:hidden!">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide">
+								<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+									<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+										><a href="#"><img src="assets/img/thumb/campus-1.png" alt="campus" class="w-full h-full object-cover" /></a
+									></picture>
+									<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+										<a href="#">
+											<h6 class="mb-4 font-semibold leading-7">Signature d’un Accord-Cadre de Coopération entre l’Université d’État d’Haïti et l’Université Ibn Tofaïl de Kénitra, Maroc</h6>
+										</a>
+										<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+										<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+									</div>
+								</div>
+							</div>
+							<div class="swiper-slide">
+								<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+									<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+										><a href="#"><img src="assets/img/thumb/campus-1.png" alt="campus" class="w-full h-full object-cover" /></a
+									></picture>
+									<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+										<a href="#">
+											<h6 class="mb-4 font-semibold leading-7">L’Université d’Etat d’Haïti (UEH) et l’Université Nationale Autonome du Mexique (UNAM) ont lancé la Chaire Makaya-Cuitláhuac</h6>
+										</a>
+										<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+										<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+									</div>
+								</div>
+							</div>
+							<div class="swiper-slide">
+								<a href="#" class="md:col-span-2 h-114 lg:h-auto lg:w-3/7 px-5 pb-6 relative text-white overflow-hidden rounded-global shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] flex flex-col justify-end after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] after:-z-10 after:h-2/3 transition-colors after:top-auto">
+									<img src="assets/img/thumb/campus-3.png" alt="img" class="w-full h-full absolute left-0 top-0 -z-10 pointer-events-none object-cover" />
+									<h6 class="font-semibold mb-4 leading-7">UEH : un nouveau partenariat avec l’École Européenne de Direction et d’Entreprise (EUDE Business School (Espagne)</h6>
+									<p class="mb-0 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								</a>
+							</div>
+							<div class="swiper-slide">
+								<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+									<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+										><a href="#"><img src="assets/img/thumb/campus-5.png" alt="campus" class="w-full h-full object-cover" /></a
+									></picture>
+									<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+										<a href="#">
+											<h6 class="mb-4 font-semibold leading-7 min-h-28 block">L’UEH et l’ONA s’unissent pour bâtir un système de protection et sécurité sociales plus fort en Haïti</h6>
+										</a>
+										<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+										<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+									</div>
+								</div>
+							</div>
+							<div class="swiper-slide">
+								<div class="lg:w-2/7 [&:hover>div]:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] [&:hover>div]:bg-white">
+									<picture class="h-60 w-full overflow-hidden block rounded-t-global"
+										><a href="#"><img src="assets/img/thumb/campus-6.png" alt="campus" class="w-full h-full object-cover" /></a
+									></picture>
+									<div class="bg-[#F5F5F5] pt-4 pl-5 pb-5 rounded-b-global transition-all duration-300">
+										<a href="#">
+											<h6 class="mb-4 font-semibold leading-7 min-h-28 block">Feuille de route du Comité National Haïtien de Restitution et Réparation pour l’année 2026</h6>
+										</a>
+										<p class="text-secondary mb-2.5 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+										<p class="text-secondary mb-0 flex items-center gap-2"><img src="assets/img/icon/info-2.svg" alt="info" class="inline-block" /> State University of Haiti</p>
+									</div>
+								</div>
+							</div>
+							<div class="swiper-slide">
+								<a href="#" class="col-span-2 h-114 lg:h-auto lg:w-3/7 px-5 pb-6 relative text-white overflow-hidden rounded-global shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] flex flex-col justify-end after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_100%)] after:-z-10 after:h-2/3 transition-colors after:top-auto">
+									<img src="assets/img/thumb/campus-4.png" alt="img" class="w-full h-full absolute left-0 top-0 -z-10 pointer-events-none object-cover object-center" />
+									<h6 class="font-semibold leading-7 mb-4">À la Sorbonne, le Président du CNHRR, professeur Dieuseul Prédélus relance le débat pour la restitution et la réparation</h6>
+									<p class="mb-0 flex items-center gap-2"><img src="assets/img/icon/info-1.svg" alt="info" class="inline-block" /> 15 décembre 2025</p>
+								</a>
+							</div>
+						</div>
+						<div class="flex justify-center items-center gap-2 h-12 relative mt-5 z-10">
+							<div class="swiper-button-prev after:hidden w-12! h-12! shrink-0 flex items-center justify-center mt-0! rounded-full bg-[linear-gradient(86.68deg,#a6011f_0%,#850018_100%)] pointer-events-auto! static! opacity-100!"><img src="assets/img/icon/sw-left.svg" alt="img" /></div>
+							<div class="swiper-button-next after:hidden w-12! h-12! shrink-0 flex items-center justify-center mt-0! rounded-full bg-[linear-gradient(86.68deg,#a6011f_0%,#850018_100%)] static! opacity-100!"><img src="assets/img/icon/sw-right.svg" alt="img" /></div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--campus section end -->
+
+			<!--Programmes section start -->
+			<section class="relative pt-11 pb-14 lg:py-28">
+				<img src="assets/img/propos-shape-2.svg" alt="shape" class="absolute w-30 md:w-auto right-0 -top-5 md:-top-7 pointer-events-none" />
+				<div class="bg-[#F5F5F5] w-full lg:w-9/12 h-full absolute top-0 right-0 -z-10 pointer-events-none"></div>
+				<div class="container">
+					<div class="flex flex-col-reverse md:flex-row items-center flex-wrap lg:flex-nowrap mx-auto md:space-y-5">
+						<div class="md:w-1/2 lg:w-3/5 md:pr-5 lg:pr-10 space-y-2 text-white [&_h4]:content-center [&_h4]:mb-0">
+							<picture class="block rounded-global overflow-hidden"><img src="assets/img/thumb/chcl.png" alt="img" /></picture>
+						</div>
+						<div class="md:w-1/2 lg:w-2/5 mb-8 lg:mb-0">
+							<h1 class="title mb-6">Recherche & Innovation</h1>
+							<p class="text-secondary mb-4">L’UEH soutient la recherche scientifique et l’innovation comme piliers du développement durable.</p>
+							<p class="text-secondary mb-6">Nos chercheurs contribuent activement à la production de connaissances au niveau national et international.</p>
+							<a href="#" class="theme-btn"
+								><span><img src="assets/img/icon/top-right-Arrow.svg" alt="img" /></span> Découvrir nos activités de recherche</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--Programmes section end -->
+
+			<!--Événements section start -->
+			<section class="pt-14 lg:pt-24 pb-18 lg:pb-21 bg-theme-gradient">
+				<div class="container">
+					<div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-7 lg:gap-0">
+						<h1 class="title text-white w-full md:w-max">Événements</h1>
+						<div class="w-full lg:max-w-160 xl:max-w-200">
+							<ul class="space-y-3.5 lg:space-y-7.5">
+								<li class="flex items-center gap-5 lg:gap-7">
+									<h2 class="text-[26px] lg:text-4xl font-semibold text-center text-white uppercase mb-0">
+										<span class="text-sm md:text-xl font-normal block">Jan</span>
+										13
+									</h2>
+									<div class="bg-[#F5F5F5] h-20 md:h-19 flex-col md:flex-row flex items-start gap-1 md:gap-0 md:items-center justify-center md:justify-between w-full px-6 rounded-global">
+										<h5 class="font-semibold mb-0 text-base lg:text-xl">Conférence académique</h5>
+										<p class="mb-0 flex items-center justify-end text-secondary gap-2.5">
+											<span class="bg-primary w-6.5 h-6.5 lg:w-9 lg:h-9 flex items-center justify-center rounded-[5px] shrink-0"><img src="assets/img/icon/clock.svg" alt="img" /></span> Tuseday, 11 a.m. - 12:30 p.m.
+										</p>
+									</div>
+								</li>
+								<li class="flex items-center gap-5 lg:gap-7">
+									<h2 class="text-[26px] lg:text-4xl font-semibold text-center text-white uppercase mb-0">
+										<span class="text-sm md:text-xl font-normal block">Jan</span>
+										13
+									</h2>
+									<div class="bg-[#F5F5F5] h-20 md:h-19 flex-col md:flex-row flex items-start gap-1 md:gap-0 md:items-center justify-center md:justify-between w-full px-6 rounded-global">
+										<h5 class="font-semibold mb-0 text-base lg:text-xl">Séminaires de recherche</h5>
+										<p class="mb-0 flex items-center justify-end text-secondary gap-2.5">
+											<span class="bg-theme-gradient w-6.5 h-6.5 lg:w-9 lg:h-9 flex items-center justify-center rounded-[5px] shrink-0"><img src="assets/img/icon/clock.svg" alt="img" /></span> Tuseday, 11 a.m. - 12:30 p.m.
+										</p>
+									</div>
+								</li>
+								<li class="flex items-center gap-5 lg:gap-7">
+									<h2 class="text-[26px] lg:text-4xl font-semibold text-center text-white uppercase mb-0">
+										<span class="text-sm md:text-xl font-normal block">Jan</span>
+										13
+									</h2>
+									<div class="bg-[#F5F5F5] h-20 md:h-19 flex-col md:flex-row flex items-start gap-1 md:gap-0 md:items-center justify-center md:justify-between w-full px-6 rounded-global">
+										<h5 class="font-semibold mb-0 text-base lg:text-xl">Cérémonies académiques</h5>
+										<p class="mb-0 flex items-center justify-end text-secondary gap-2.5">
+											<span class="bg-theme-gradient w-6.5 h-6.5 lg:w-9 lg:h-9 flex items-center justify-center rounded-[5px] shrink-0"><img src="assets/img/icon/clock.svg" alt="img" /></span> Tuseday, 11 a.m. - 12:30 p.m.
+										</p>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--Événements section end -->
+
+			<!--Moments section start -->
+			<section class="py-12 lg:py-25">
+				<div class="container">
+					<div class="grid md:grid-cols-2 mb-9 gap-3 gap:md-0">
+						<h1 class="title">Moments forts de la vie étudiante</h1>
+						<p class="text-secondary mb-0">
+							Découvrez la vie sur le campus, les activités et les opportunités. Développez-vous personnellement, académiquement et socialement tout au long de <br class="hidden lg:block" />
+							votre parcours.
+						</p>
+					</div>
+					<div class="grid md:grid-cols-2 gap-3 md:gap-8">
+						<div class="">
+							<picture class="block rounded-global overflow-hidden mb-3 md:mb-8">
+								<img src="assets/img/thumb/Moments-1.png" alt="Moments" class="w-full h-51 md:h-88 object-cover object-center" />
+							</picture>
+							<picture class="block rounded-global overflow-hidden">
+								<img src="assets/img/thumb/Moments-2.png" alt="Moments" class="w-full h-51 md:h-88 object-cover object-center" />
+							</picture>
+						</div>
+						<div class="">
+							<picture class="block rounded-global overflow-hidden mb-8">
+								<img src="assets/img/thumb/Moments-3.png" alt="img" class="w-full h-51 md:h-135 object-cover object-center" />
+							</picture>
+							<h6 class="font-semibold mb-4 leading-7">Une université publique offrant 46 programmes de premier cycle, 15 programmes de deuxième cycle et un programme de doctorat.</h6>
+							<ul class="text-secondary text-sm space-y-3 [&_li]:flex [&_li]:items-baseline [&_li]:gap-2 lg:[&_li]:gap-3">
+								<li><img src="assets/img/icon/check.svg" alt="img" class="inline-block mr-2" /> La vie scolaire façonne votre croissance et pose les bases de votre avenir.</li>
+								<li><img src="assets/img/icon/check.svg" alt="img" class="inline-block mr-2" /> La vie scolaire est une période clé pour le développement et la construction de l’avenir.</li>
+								<li><img src="assets/img/icon/check.svg" alt="img" class="inline-block mr-2" /> La vie scolaire est un moment essentiel pour apprendre, progresser et bâtir votre avenir.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--Moments section end -->
+
+			<!-- section start -->
+			<section class="bg-[#F5F5F5] py-5 md:py-7">
+				<div class="container hidden md:block">
+					<div class="grid grid-cols-4">
+						<div class="border-r border-l border-solid border-[#D5D5D5] flex items-center justify-center">
+							<img src="assets/img/brand-logo-1.svg" alt="slide" class="h-20 mx-auto object-contain object-center md:max-w-36 lg:max-w-46 xl:max-w-56" />
+						</div>
+
+						<div class="border-r border-solid border-[#D5D5D5] flex items-center justify-center">
+							<img src="assets/img/brand-logo-2.svg" alt="slide" class="h-20 mx-auto object-contain object-center md:max-w-15 lg:max-w-20 xl:max-w-27" />
+						</div>
+
+						<div class="border-r border-solid border-[#D5D5D5] flex items-center justify-center">
+							<img src="assets/img/brand-logo-3.svg" alt="slide" class="h-20 mx-auto object-contain object-center md:max-w-20 lg:max-w-30 xl:max-w-40" />
+						</div>
+
+						<div class="border-r border-solid border-[#D5D5D5] flex items-center justify-center">
+							<img src="assets/img/brand-logo-4.svg" alt="slide" class="h-20 mx-auto object-contain object-center md:max-w-30 lg:max-w-44 xl:max-w-54" />
+						</div>
+					</div>
+				</div>
+				<div class="block md:hidden">
+					<div class="flex">
+						<a href="#" class="w-1/2 flex items-center justify-center">
+							<img src="assets/img/brand-logo-1.svg" alt="img" class="w-28" />
+						</a>
+						<div class="w-[1px] h-15 bg-[#D5D5D5] shrink-0"></div>
+						<a href="#" class="w-1/2 flex items-center justify-center">
+							<img src="assets/img/brand-logo-2.svg" alt="img" class="w-17" />
+						</a>
+					</div>
+					<div class="w-full h-[1px] bg-[#D5D5D5] shrink-0 my-2"></div>
+					<div class="flex">
+						<a href="#" class="w-1/2 flex items-center justify-center">
+							<img src="assets/img/brand-logo-3.svg" alt="img" class="w-24" />
+						</a>
+						<div class="w-[1px] h-15 bg-[#D5D5D5] shrink-0"></div>
+						<a href="#" class="w-1/2 flex items-center justify-center">
+							<img src="assets/img/brand-logo-4.svg" alt="img" class="w-24" />
+						</a>
+					</div>
+				</div>
+			</section>
+			<!-- section end -->
+		</main>
+		<!-- footer section start -->
+		<footer class="pt-11 lg:pt-22 pb-6">
+			<div class="container">
+				<div class="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-8 lg:gap-10 xl:gap-18 relative border-b border-solid border-[#D5D5D5] pb-11 pr-0 lg:pr-10">
+					<div class="max-w-85 mx-auto lg:mx-0 lg:w-max text-center lg:text-left">
+						<a href="#" class="block mb-4 w-max mx-auto lg:mx-0"><img src="assets/img/footer-logo.svg" alt="footer-logo" /></a>
+						<h5 class="font-semibold mb-4">A propos de l’UEH</h5>
+						<p class="text-secondary mb-4">L’Université d’État d’Haïti est le plus grand établissement d’enseignement supérieur et de Recherche du pays.</p>
+						<p class="text-secondary mb-7.5">
+							A travers le territoire, elle rassemble plus de 30 000 <br class="hidden md:block" />
+							étudiants et étudiantes, 1500 enseignants et 1000 agents et cadres administratifs.
+						</p>
+						<h6 class="font-semibold mb-6.5 uppercase">Connectez-vous avec nous</h6>
+						<div class="flex justify-center lg:justify-start gap-2.5 [&_a]:w-9 md:[&_a]:w-11.5 [&_a]:h-9 md:[&_a]:h-11.5 [&_a]:flex [&_a]:items-center [&_a]:justify-center [&_a]:border [&_a]:border-solid [&_a]:border-[#000000CC] [&_a]:bg-white [&_a]:rounded-full [&_a]:duration-300 [&_a]:hover:bg-[linear-gradient(86.68deg,#a6011f_0%,#850018_100%)] [&_a]:transition-all [&_a]:hover:border-transparent [&_a:hover>img]:brightness-100 [&_a:hover>img]:invert-100">
+							<a href="#"><img src="assets/img/icon/facebook.svg" alt="facebook" /></a>
+							<a href="#"><img src="assets/img/icon/x.svg" alt="x" /></a>
+							<a href="#"><img src="assets/img/icon/youtube.svg" alt="youtube" /></a>
+						</div>
+					</div>
+					<div class="w-max mx-auto lg:mx-0 text-center lg:text-left">
+						<h6 class="uppercase mb-5 pb-1 relative">Navigation <span class="absolute w-9 h-0.5 bg-theme-gradient block left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-0 -bottom-1"></span></h6>
+						<ul class="space-y-4 text-secondary [&_a]:hover:text-primary [&_a]:hover:underline [&_a]:transition-colors">
+							<li><a href="#">À propos</a></li>
+							<li><a href="#">Facultés</a></li>
+							<li><a href="#">Programmes</a></li>
+							<li><a href="#">Programmes</a></li>
+							<li><a href="#">Actualités</a></li>
+							<li><a href="#">Contact</a></li>
+						</ul>
+					</div>
+					<div class="shrink-0 mx-auto text-center lg:text-left">
+						<h6 class="uppercase mb-5 pb-1 relative w-max mx-auto lg:mx-0">Liens rapides <span class="absolute w-9 h-0.5 bg-theme-gradient block left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-0 -bottom-1"></span></h6>
+						<ul class="space-y-4 text-secondary [&_a]:hover:text-primary [&_a]:hover:underline [&_a]:transition-colors">
+							<li><a href="#">Bibliothèque universitaire</a></li>
+							<li>
+								<a href="#"
+									>Moodle – Plateforme <br class="hidden lg:block" />
+									d’apprentissage</a
+								>
+							</li>
+							<li><a href="#">Email universitaire</a></li>
+							<li><a href="#">Portail étudiant</a></li>
+							<li><a href="#">Offres d’emploi et stages</a></li>
+						</ul>
+					</div>
+					<div class="shrink-0 mx-auto text-center lg:text-left">
+						<h6 class="uppercase mb-5 pb-1 relative">Contact <span class="absolute w-9 h-0.5 bg-theme-gradient block left-1/2 lg:left-0 -translate-x-1/2 lg:-translate-x-0 -bottom-1"></span></h6>
+						<ul class="space-y-4 text-secondary [&_a]:hover:text-primary [&_a]:hover:underline [&_a]:transition-colors">
+							<li>
+								<a href="mailto:webmaster@ueh.edu.ht" class="flex justify-center lg:justify-start"><img src="assets/img/icon/mail.svg" alt="mail" class="inline-block mr-2" /> webmaster@ueh.edu.ht </a>
+							</li>
+							<li>
+								<a href="tel:+50922622000" class="flex justify-center lg:justify-start"><img src="assets/img/icon/call.svg" alt="call" class="inline-block mr-2" /> +509 2262 2000</a>
+							</li>
+						</ul>
+					</div>
+					<img src="assets/img/haiti.png" alt="haiti" class="inline-block lg:absolute lg:right-0 bottom-10 w-auto md:w-60 lg:w-auto mx-auto" />
+				</div>
+				<p class="mb-0 text-center pt-6 lg:pt-9">Copyright ©2025 Université d'Etat d'Haïti.</p>
+			</div>
+		</footer>
+		<!-- footer section end -->
+
+		<!-- vendor js -->
+		<script src="assets/js/swiper-bundle.min.js"></script>
+		<!-- main js -->
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
